@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
+import { LoginAuthDto } from './dto/login-auth.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -21,15 +22,16 @@ export class AuthController {
     return this.authService.createAdmin(createAuthDto);
   }
 
-  @Get()
-  findAll() {
-    return this.authService.findAll();
+  @Post('login')
+  async login(@Body() loginAuthDto: LoginAuthDto) :Promise<{
+    success: boolean;
+    token: string;
+    message: string;
+    statusCode: number;
+  }> {
+    return this.authService.userLogin(loginAuthDto);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.authService.findOne(+id);
-  }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
