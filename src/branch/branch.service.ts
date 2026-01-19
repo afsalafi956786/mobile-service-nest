@@ -132,4 +132,20 @@ export class BranchService {
       },
     };
   }
+
+  async deleteBranch(
+    userId: string,
+    branchId: string,
+  ): Promise<SuccessResponseDto> {
+    const user = await this.userHelperService.getUserOrThrow(userId);
+    if (user.role !== Role.Admin) {
+      throw new ForbiddenException('Only admin can delete branch');
+    }
+    await this.branchModel.findByIdAndDelete(branchId);
+    return {
+      success: true,
+      message: 'Branch deleted successfully',
+      statusCode: HttpStatus.OK,
+    };
+  }
 }

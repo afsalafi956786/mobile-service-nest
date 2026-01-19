@@ -58,4 +58,18 @@ export class BranchController {
     const userId = req.user.userId;
     return this.branchService.getAllBranches(userId,Number(page),Number(limit));
   }
+
+
+  @UseGuards(AuthGuard)
+  @Get(':branchId')
+  @ApiOperation({ summary: 'Delete Branch' })
+  async delete(
+    @Req() req: AuthRequest,
+    @Param('branchId') branchId: string,
+  ): Promise<SuccessResponseDto> {
+    const userId = req.user.userId;
+    return this.branchService.deleteBranch(userId,branchId);
+  }
+
+
 }
