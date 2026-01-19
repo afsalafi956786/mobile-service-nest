@@ -4,6 +4,7 @@ import { AuthGuard } from 'src/auth/auth.guard';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateBranchDto } from './dto/create-branch.dto';
 import type { AuthRequest } from 'src/user/user.types';
+import { SuccessResponseDto } from 'src/common/services/common.types';
 
 @ApiTags('Branch')
 @Controller('branch')
@@ -16,7 +17,7 @@ export class BranchController {
   @ApiBody({ type: CreateBranchDto })
   async create(@Req() req: AuthRequest ,
     @Body() createBranchDto: CreateBranchDto,
-  ): Promise<{ success: boolean; message: string; statusCode: number }> {
+  ): Promise<SuccessResponseDto> {
     const userId = req.user.userId;
     return this.branchService.createBranch(createBranchDto,userId);
   }

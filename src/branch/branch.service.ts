@@ -12,6 +12,7 @@ import { Branch, BranchDocument } from './Schemas/branch.schema';
 import { User, UserDocument } from 'src/user/schemas/user.schema';
 import { Role } from 'src/user/user.types';
 import { UserHelper } from 'src/common/services/user-helper';
+import { SuccessResponseDto } from 'src/common/services/common.types';
 
 @Injectable()
 export class BranchService {
@@ -21,7 +22,7 @@ export class BranchService {
     private readonly branchModel: Model<BranchDocument>,
   ) {}
 
-  async createBranch(dto: CreateBranchDto, userId: string) {
+  async createBranch(dto: CreateBranchDto, userId: string): Promise<SuccessResponseDto> {
     const user = await this.userHelperService.getUserOrThrow(userId);
 
     if (user.role !== Role.Admin) {
