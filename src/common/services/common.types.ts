@@ -3,3 +3,16 @@ export class SuccessResponseDto {
   message: string;
   statusCode: number;
 }
+
+export class successFetchReponseDto {
+  success: boolean;
+  statusCode: number;
+  data: any[];
+
+  pagination?: {
+    totalItems: number;
+    totalPages: number;
+    currentPage: number;
+    limit: number;
+  };
+}
