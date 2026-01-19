@@ -45,7 +45,7 @@ export class AuthService {
     return {
       token: token,
       success: true,
-      message: 'User created successfully',
+      message: 'User logged in successfully',
       statusCode: HttpStatus.OK,
     };
   }

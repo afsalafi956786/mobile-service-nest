@@ -10,12 +10,16 @@ import {
 import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { LoginAuthDto } from './dto/login-auth.dto';
+import { ApiTags, ApiOperation, ApiBody } from '@nestjs/swagger';
 
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('create-admin')
+  @ApiOperation({ summary: 'Create Admin' })
+  @ApiBody({ type: CreateAuthDto })
   async create(
     @Body() createAuthDto: CreateAuthDto,
   ): Promise<{ success: boolean; message: string; statusCode: number }> {
@@ -23,7 +27,7 @@ export class AuthController {
   }
 
   @Post('login')
-  async login(@Body() loginAuthDto: LoginAuthDto) :Promise<{
+  async login(@Body() loginAuthDto: LoginAuthDto): Promise<{
     success: boolean;
     token: string;
     message: string;
@@ -31,7 +35,6 @@ export class AuthController {
   }> {
     return this.authService.userLogin(loginAuthDto);
   }
-
 
   @Delete(':id')
   remove(@Param('id') id: string) {

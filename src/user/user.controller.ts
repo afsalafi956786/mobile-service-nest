@@ -13,6 +13,7 @@ import { UserService } from './user.service';
 import { User } from './schemas/user.schema';
 import { isValidObjectId } from 'mongoose';
 import { AuthGuard } from 'src/auth/auth.guard';
+import { MongoIdPipe } from 'src/common/pipes/mongo-id.pipe';
 
 
 @Controller('user')
@@ -21,14 +22,11 @@ export class UserController {
 
   @UseGuards(AuthGuard)
   @Get(':id')
-  async findOne(@Param('id') id: string): Promise<{
+  async findOne(@Param('id', MongoIdPipe) id: string): Promise<{
     success: boolean;
     user: Partial<User>;
     statusCode: number;
   }> {
-      if (!isValidObjectId(id)) {
-    throw new BadRequestException('Invalid user id');
-  }
   return this.userService.findOne(id);
   }
 
